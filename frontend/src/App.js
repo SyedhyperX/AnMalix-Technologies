@@ -1,56 +1,48 @@
-import { useEffect } from "react";
-import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
-import { HOME } from "@/constants/testIds";
+import { useState } from "react";
+import "./App.css";
+import SmoothScroll from "./components/effects/SmoothScroll";
+import MagneticCursor from "./components/effects/MagneticCursor";
+import ParticleField from "./components/effects/ParticleField";
+import Preloader from "./components/effects/Preloader";
+import Marquee from "./components/effects/Marquee";
+import Navbar from "./components/layout/Navbar";
+import Footer from "./components/layout/Footer";
+import Hero from "./components/sections/Hero";
+import Services from "./components/sections/Services";
+import TechEcosystem from "./components/sections/TechEcosystem";
+import Projects from "./components/sections/Projects";
+import Stats from "./components/sections/Stats";
+import Process from "./components/sections/Process";
+import FounderVision from "./components/sections/FounderVision";
+import Contact from "./components/sections/Contact";
+import { MARQUEE_ITEMS } from "./data/content";
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
+export default function App() {
+    const [loaded, setLoaded] = useState(false);
 
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
-
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
-
-  return (
-    <div>
-      <header className="App-header">
-        <a
-          data-testid={HOME.emergentLink}
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
-  );
-};
-
-function App() {
-  return (
-    <div className="App">
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
-    </div>
-  );
+    return (
+        <div className="App" data-testid="app-root">
+            {!loaded && <Preloader onDone={() => setLoaded(true)} />}
+            <div className="grid-overlay" aria-hidden="true" />
+            <ParticleField />
+            <MagneticCursor />
+            <SmoothScroll>
+                <Navbar />
+                <main>
+                    <Hero />
+                    <Marquee items={MARQUEE_ITEMS} />
+                    <Services />
+                    <Marquee items={MARQUEE_ITEMS} inverted slow />
+                    <TechEcosystem />
+                    <Projects />
+                    <Marquee items={MARQUEE_ITEMS} slow />
+                    <Stats />
+                    <Process />
+                    <FounderVision />
+                    <Contact />
+                </main>
+                <Footer />
+            </SmoothScroll>
+        </div>
+    );
 }
-
-export default App;
