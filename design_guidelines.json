@@ -1,0 +1,129 @@
+{
+  "theme": "Dark",
+  "archetype": "4 (Swiss & High-Contrast)",
+  "colors": {
+    "black": "#000000",
+    "black_surface": "#0A0A0A",
+    "black_border": "#1A1A1A",
+    "white": "#FFFFFF",
+    "white_dim": "rgba(255,255,255,0.55)",
+    "white_ghost": "rgba(255,255,255,0.08)",
+    "white_muted": "rgba(255,255,255,0.20)"
+  },
+  "typography": {
+    "fonts": {
+      "display": "Space Grotesk, sans-serif",
+      "sub": "Space Grotesk, sans-serif",
+      "body": "Inter, sans-serif",
+      "mono": "JetBrains Mono, monospace"
+    },
+    "scales": {
+      "hero": {
+        "size": "clamp(5rem, 10vw, 9rem)",
+        "weight": "900",
+        "letter_spacing": "-0.05em",
+        "line_height": "0.9"
+      },
+      "h2": {
+        "size": "clamp(3rem, 5vw, 5rem)",
+        "weight": "900",
+        "letter_spacing": "-0.03em",
+        "line_height": "1"
+      },
+      "h3": {
+        "size": "clamp(1.5rem, 3vw, 2.5rem)",
+        "weight": "700",
+        "letter_spacing": "-0.02em",
+        "line_height": "1.1"
+      },
+      "body": {
+        "size": "1rem",
+        "weight": "400",
+        "letter_spacing": "0",
+        "line_height": "1.6"
+      },
+      "label": {
+        "size": "0.65rem",
+        "weight": "500",
+        "letter_spacing": "0.3em",
+        "text_transform": "uppercase",
+        "font_family": "JetBrains Mono, monospace"
+      }
+    }
+  },
+  "spacing_and_layout": {
+    "container": "w-full max-w-[1400px] mx-auto px-6 md:px-12",
+    "section_padding": "py-24 md:py-40",
+    "gap_scales": {
+      "small": "gap-4",
+      "medium": "gap-8",
+      "large": "gap-16",
+      "xlarge": "gap-32"
+    },
+    "grid_system": "grid grid-cols-1 md:grid-cols-4 lg:grid-cols-12 gap-8"
+  },
+  "components": {
+    "card": {
+      "base": "border border-[#1A1A1A] bg-[#000000] p-8 transition-colors duration-300",
+      "hover": "hover:bg-[#FFFFFF] hover:text-[#000000]",
+      "note": "On hover, the card completely inverts. Children text must inherit color to swap from white to black."
+    },
+    "button": {
+      "primary": "border border-[#FFFFFF] bg-[#FFFFFF] text-[#000000] px-8 py-4 font-mono uppercase text-[0.65rem] tracking-[0.3em] transition-all hover:bg-[#000000] hover:text-[#FFFFFF]",
+      "ghost": "border border-transparent text-[#FFFFFF] px-8 py-4 font-mono uppercase text-[0.65rem] tracking-[0.3em] transition-all hover:border-[#1A1A1A]"
+    },
+    "marquee": {
+      "wrapper": "flex overflow-hidden whitespace-nowrap border-y border-[#1A1A1A] py-4 bg-[#0A0A0A]",
+      "text": "text-4xl md:text-6xl font-black uppercase text-transparent bg-clip-text bg-gradient-to-r from-[#FFFFFF] to-[#FFFFFF] webkit-text-stroke-1 webkit-text-stroke-white opacity-20"
+    },
+    "ghost_number": {
+      "style": "absolute -top-10 -left-4 text-[20rem] font-black leading-none text-[#FFFFFF] opacity-3 pointer-events-none z-[0]"
+    },
+    "terminal_input": {
+      "style": "w-full bg-transparent border-b border-[#1A1A1A] py-4 text-[#FFFFFF] font-mono focus:outline-none focus:border-[#FFFFFF] transition-colors placeholder:text-[rgba(255,255,255,0.2)] rounded-none"
+    }
+  },
+  "interactions_and_animations": {
+    "gsap": {
+      "easing": "power4.out",
+      "duration": 1.2
+    },
+    "magnetic_cursor": {
+      "dot": "fixed w-2 h-2 bg-[#FFFFFF] rounded-full pointer-events-none z-[100] mix-blend-difference",
+      "ring": "fixed w-10 h-10 border border-[#FFFFFF] rounded-full pointer-events-none z-[99] transition-transform duration-300 ease-out"
+    },
+    "link_underline": {
+      "style": "relative inline-block after:content-[''] after:absolute after:w-full after:scale-x-0 after:h-[2px] after:bottom-0 after:left-0 after:bg-[#FFFFFF] after:origin-bottom-left after:transition-transform after:duration-300 hover:after:scale-x-100"
+    },
+    "scramble_text": "On hover, decode effect triggering random ascii characters before revealing true text.",
+    "svg_path": "DrawSVG plugin or standard stroke-dasharray animation tracking scroll position."
+  },
+  "visual_enhancers": {
+    "noise_overlay": "fixed inset-0 pointer-events-none z-[9999] opacity-[0.03] bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIj48ZmlsdGVyIGlkPSJuIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iMC44IiBudW1PY3RhdmVzPSI0IiBzdGl0Y2hUaWxlcz0ic3RpdGNoIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsdGVyPSJ1cmwoI24pIiBvcGFjaXR5PSIwLjUiLz48L3N2Zz4=')] mix-blend-overlay"
+  },
+  "images": {
+    "projects": [
+      "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=2000",
+      "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&q=80&w=2000",
+      "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&q=80&w=2000",
+      "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&q=80&w=2000",
+      "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=2000",
+      "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&q=80&w=2000"
+    ],
+    "founder": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=2000",
+    "background_texture": "https://images.unsplash.com/photo-1604871000636-074fa5117945?auto=format&fit=crop&q=80&w=2000",
+    "note": "Apply CSS class 'grayscale' to all images to ensure 100% black and white compliance."
+  },
+  "instructions_to_main_agent": [
+    "Strictly use the provided #000000, #0A0A0A, and #1A1A1A for backgrounds and borders. DO NOT use tailwind slate or zinc.",
+    "Absolutely NO colors. Not even subtle ones. No gradients, no glassmorphism.",
+    "Use Space Grotesk for Headings, Inter for Body, JetBrains Mono for Labels.",
+    "The Hero text should use the exact clamp sizing: text-[clamp(5rem,10vw,9rem)] leading-[0.9] tracking-[-0.05em] font-black.",
+    "Every interactive element must include data-testid.",
+    "Ensure all images are wrapped with or have the 'grayscale' class.",
+    "Implement GSAP and Lenis for smooth scroll and animations.",
+    "Card components must swap text color to black when the background goes white on hover.",
+    "For the Noise grain overlay, use the inline SVG base64 provided in visual_enhancers.noise_overlay or generate a similar noise background with 3-4% opacity.",
+    "Section markers should be placed absolutely with pointer-events-none and -z-10 using text-[20rem] and 3% opacity."
+  ]
+}
