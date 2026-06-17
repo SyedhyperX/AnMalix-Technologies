@@ -128,7 +128,7 @@ export default function FounderVision() {
                             color: "#fff",
                         }}
                     >
-                        Anjali Malik
+                        Syed Anasullah Hussaini
                     </span>
                     <span
                         style={{
