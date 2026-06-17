@@ -18,8 +18,10 @@ const ICONS = [Brain, LayoutDashboard, Smartphone, ShieldCheck, Cloud, Workflow]
 
 export default function Services() {
     const cardsRef = useRef([]);
+    const scrambleRefs = useRef([]);
 
     useEffect(() => {
+        const isMobile = window.innerWidth < 768;
         const cards = cardsRef.current.filter(Boolean);
         cards.forEach((card, i) => {
             gsap.fromTo(
@@ -37,8 +39,45 @@ export default function Services() {
                     },
                 },
             );
+
+            if (isMobile) {
+                ScrollTrigger.create({
+                    trigger: card,
+                    start: "top 85%",
+                    onEnter: () => {
+                        card.classList.add("invert-active");
+                        const el = scrambleRefs.current[i];
+                        if (el) {
+                            const text = el.getAttribute("data-text");
+                            if (text) scrambleText(el, text);
+                        }
+                    },
+                });
+            }
         });
     }, []);
+
+    function scrambleText(el, text) {
+        const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&";
+        let iteration = 0;
+        const step = () => {
+            el.innerText = text
+                .split("")
+                .map((char, j) => {
+                    if (char === " ") return " ";
+                    if (j < iteration) return char;
+                    return chars[Math.floor(Math.random() * chars.length)];
+                })
+                .join("");
+            if (iteration < text.length) {
+                iteration += 1 / 2;
+                requestAnimationFrame(step);
+            } else {
+                el.innerText = text;
+            }
+        };
+        requestAnimationFrame(step);
+    }
 
     return (
         <section
@@ -73,7 +112,7 @@ export default function Services() {
                 <div
                     style={{
                         display: "grid",
-                        gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
+                        gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
                         gap: "1px",
                         background: "rgba(255,255,255,0.08)",
                         border: "1px solid rgba(255,255,255,0.08)",
@@ -88,7 +127,7 @@ export default function Services() {
                                 data-testid={`service-card-${i}`}
                                 className="invert-card"
                                 style={{
-                                    padding: "3rem 2.5rem",
+                                    padding: "clamp(2rem, 3vw, 3rem) clamp(1.25rem, 3vw, 2.5rem)",
                                     minHeight: 360,
                                     display: "flex",
                                     flexDirection: "column",
@@ -126,14 +165,18 @@ export default function Services() {
                                         style={{
                                             fontFamily: "var(--font-display)",
                                             fontWeight: 900,
-                                            fontSize: "1.85rem",
+                                            fontSize: "clamp(1.35rem, 3.5vw, 1.85rem)",
                                             letterSpacing: "-0.02em",
                                             lineHeight: 1.05,
                                             margin: "0 0 1rem",
                                             textTransform: "uppercase",
+                                            overflowWrap: "break-word",
                                         }}
                                     >
-                                        <ScrambleText text={s.title} />
+                                        <ScrambleText
+                                            text={s.title}
+                                            refProp={(el) => (scrambleRefs.current[i] = el)}
+                                        />
                                     </h3>
                                     <p
                                         style={{
@@ -142,7 +185,7 @@ export default function Services() {
                                             lineHeight: 1.7,
                                             opacity: 0.7,
                                             margin: 0,
-                                            maxWidth: 320,
+                                            maxWidth: "min(320px, 100%)",
                                         }}
                                     >
                                         {s.desc}

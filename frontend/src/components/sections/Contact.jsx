@@ -102,19 +102,19 @@ export default function Contact() {
                                     EMAIL
                                 </div>
                                 <a
-                                    href="mailto:hello@anmalix.com"
+                                    href="mailto:anmalixtechnologies@gmail.com"
                                     data-testid="contact-email"
                                     className="underline-reveal"
                                     style={{
                                         fontFamily: "var(--font-display)",
                                         fontWeight: 700,
-                                        fontSize: "1.5rem",
+                                        fontSize: "1rem",
                                         color: "#fff",
                                         textDecoration: "none",
                                         letterSpacing: "-0.01em",
                                     }}
                                 >
-                                    hello@anmalix.com
+                                    anmalixtechnologies@gmail.com
                                 </a>
                             </div>
 
@@ -129,7 +129,7 @@ export default function Contact() {
                                         textTransform: "uppercase",
                                     }}
                                 >
-                                    HEADQUARTERS
+                                    HEADQUARTER
                                 </div>
                                 <div
                                     style={{
@@ -139,7 +139,7 @@ export default function Contact() {
                                         color: "rgba(255,255,255,0.8)",
                                     }}
                                 >
-                                    Bengaluru · Singapore · San Francisco
+                                    Hyderabad, India<br />
                                 </div>
                             </div>
 

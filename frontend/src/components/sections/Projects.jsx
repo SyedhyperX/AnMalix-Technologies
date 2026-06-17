@@ -82,7 +82,7 @@ export default function Projects() {
                 <div
                     style={{
                         display: "grid",
-                        gridTemplateColumns: "repeat(auto-fit, minmax(420px, 1fr))",
+                        gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
                         gap: "2rem",
                     }}
                 >
@@ -136,7 +136,7 @@ export default function Projects() {
                                 />
                             </div>
 
-                            <div style={{ padding: "2rem" }}>
+                            <div style={{ padding: "clamp(1.25rem, 2.5vw, 2rem)" }}>
                                 <div
                                     style={{
                                         display: "flex",
@@ -149,7 +149,7 @@ export default function Projects() {
                                         style={{
                                             fontFamily: "var(--font-display)",
                                             fontWeight: 900,
-                                            fontSize: "1.65rem",
+                                            fontSize: "clamp(1.2rem, 3.5vw, 1.65rem)",
                                             letterSpacing: "-0.02em",
                                             margin: 0,
                                             textTransform: "uppercase",
@@ -173,10 +173,11 @@ export default function Projects() {
                                 <p
                                     style={{
                                         fontFamily: "var(--font-body)",
-                                        fontSize: "0.95rem",
+                                                                fontSize: "clamp(0.85rem, 2vw, 0.95rem)",
                                         lineHeight: 1.7,
                                         color: "rgba(255,255,255,0.7)",
                                         margin: "0 0 1.5rem",
+                                        overflowWrap: "break-word",
                                     }}
                                 >
                                     {p.desc}

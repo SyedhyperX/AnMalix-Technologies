@@ -9,10 +9,13 @@ export default function SmoothScroll({ children }) {
         ).matches;
         if (reduced) return;
 
+        const isMobile = window.innerWidth < 768;
         const lenis = new Lenis({
-            duration: 1.2,
+            duration: isMobile ? 0.5 : 1.2,
             easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-            smoothWheel: true,
+            smoothWheel: !isMobile,
+            smoothTouch: false,
+            touchInertia: isMobile ? 0.1 : 0,
         });
 
         lenis.on("scroll", ScrollTrigger.update);

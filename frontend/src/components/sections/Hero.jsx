@@ -152,49 +152,53 @@ export default function Hero() {
                     AI-FIRST SOFTWARE ENGINEERING
                 </SectionLabel>
 
-                <h1
-                    data-testid="hero-headline"
-                    style={{
-                        fontFamily: "var(--font-display)",
-                        fontWeight: 900,
-                        fontSize: "clamp(3.5rem, 10vw, 9rem)",
-                        letterSpacing: "-0.05em",
-                        lineHeight: 0.92,
-                        margin: "0 0 0.5rem",
-                        textTransform: "uppercase",
-                    }}
-                >
-                    {["Engineering", "Intelligence."].map((word, i) => (
-                        <span
-                            key={i}
-                            style={{
-                                overflow: "hidden",
-                                display: "inline-block",
-                                paddingBottom: "0.05em",
-                                marginRight: i === 0 ? "0.25em" : 0,
-                            }}
-                        >
+                    <h1
+                        data-testid="hero-headline"
+                        style={{
+                            fontFamily: "var(--font-display)",
+                            fontWeight: 900,
+                            fontSize: "clamp(2.5rem, 8vw, 9rem)",
+                            letterSpacing: "-0.05em",
+                            lineHeight: 0.92,
+                            margin: "0 0 0.5rem",
+                            textTransform: "uppercase",
+                            overflowWrap: "break-word",
+                            wordBreak: "break-word",
+                        }}
+                    >
+                        {["Engineering", "Intelligence."].map((word, i) => (
                             <span
-                                ref={(el) => (wordRefs.current[i] = el)}
-                                style={{ display: "inline-block" }}
+                                key={i}
+                                style={{
+                                    overflow: "hidden",
+                                    display: "inline-block",
+                                    paddingBottom: "0.05em",
+                                    marginRight: i === 0 ? "0.25em" : 0,
+                                }}
                             >
-                                {word}
+                                <span
+                                    ref={(el) => (wordRefs.current[i] = el)}
+                                    style={{ display: "inline-block" }}
+                                >
+                                    {word}
+                                </span>
                             </span>
-                        </span>
-                    ))}
-                </h1>
+                        ))}
+                    </h1>
 
                 <h2
                     data-testid="hero-subheadline"
                     style={{
                         fontFamily: "var(--font-display)",
                         fontWeight: 900,
-                        fontSize: "clamp(2.5rem, 7vw, 6rem)",
+                        fontSize: "clamp(1.8rem, 5.5vw, 6rem)",
                         letterSpacing: "-0.04em",
                         lineHeight: 0.95,
                         margin: "0 0 2.5rem",
                         textTransform: "uppercase",
                         color: "rgba(255,255,255,0.45)",
+                        overflowWrap: "break-word",
+                        wordBreak: "break-word",
                     }}
                 >
                     {["Building", "Tomorrow."].map((word, i) => (
@@ -222,13 +226,14 @@ export default function Hero() {
                     data-testid="hero-tagline"
                     style={{
                         fontFamily: "var(--font-mono)",
-                        fontSize: "0.78rem",
-                        letterSpacing: "0.28em",
+                        fontSize: "clamp(0.65rem, 1.8vw, 0.78rem)",
+                        letterSpacing: "clamp(0.12em, 0.6vw, 0.28em)",
                         textTransform: "uppercase",
                         color: "rgba(255,255,255,0.55)",
                         margin: "0 0 3rem",
-                        maxWidth: 680,
+                        maxWidth: "min(680px, 100%)",
                         lineHeight: 2,
+                        overflowWrap: "break-word",
                     }}
                 >
                     AI SOLUTIONS · SOFTWARE DEVELOPMENT · CYBERSECURITY · AUTOMATION
@@ -301,40 +306,7 @@ export default function Hero() {
                 </div>
             </div>
 
-            {/* scroll indicator */}
-            <div
-                style={{
-                    position: "absolute",
-                    bottom: "2.5rem",
-                    left: "50%",
-                    transform: "translateX(-50%)",
-                    display: "flex",
-                    flexDirection: "column",
-                    alignItems: "center",
-                    gap: "0.8rem",
-                    zIndex: 2,
-                }}
-            >
-                <span
-                    style={{
-                        fontFamily: "var(--font-mono)",
-                        fontSize: "0.6rem",
-                        letterSpacing: "0.4em",
-                        color: "rgba(255,255,255,0.55)",
-                    }}
-                >
-                    SCROLL
-                </span>
-                <span
-                    className="scroll-line"
-                    style={{
-                        width: 1,
-                        height: 56,
-                        background: "#fff",
-                        display: "block",
-                    }}
-                />
-            </div>
+
         </section>
     );
 }

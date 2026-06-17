@@ -2,6 +2,7 @@ export default function GhostNumber({ number, align = "left" }) {
     return (
         <span
             aria-hidden="true"
+            className="ghost-number"
             style={{
                 position: "absolute",
                 top: "-0.15em",

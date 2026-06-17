@@ -2,10 +2,16 @@ import { useRef, useCallback } from "react";
 
 const CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&";
 
-export default function ScrambleText({ text, as: Tag = "span", className, style }) {
+export default function ScrambleText({ text, as: Tag = "span", className, style, refProp }) {
     const ref = useRef(null);
     const frame = useRef(0);
     const iteration = useRef(0);
+
+    const setRef = (el) => {
+        ref.current = el;
+        if (refProp) refProp(el);
+        if (el) el.setAttribute("data-text", text);
+    };
 
     const scramble = useCallback(() => {
         cancelAnimationFrame(frame.current);
@@ -34,7 +40,7 @@ export default function ScrambleText({ text, as: Tag = "span", className, style 
 
     return (
         <Tag
-            ref={ref}
+            ref={setRef}
             className={className}
             style={style}
             onMouseEnter={scramble}

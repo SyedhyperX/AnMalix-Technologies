@@ -63,6 +63,7 @@ export default function TechEcosystem() {
         <section
             id="tech"
             data-testid="tech-section"
+            className="tech-section"
             style={{
                 position: "relative",
                 padding: "8rem 2rem",
@@ -89,6 +90,7 @@ export default function TechEcosystem() {
                 </h2>
 
                 <div
+                    className="tech-svg-container"
                     style={{
                         border: "1px solid rgba(255,255,255,0.08)",
                         background: "#0a0a0a",
@@ -110,7 +112,7 @@ export default function TechEcosystem() {
                                 ref={(el) => (pathRefs.current[i] = el)}
                                 d={`M ${cx} ${cy} L ${n.x} ${n.y}`}
                                 stroke="rgba(255,255,255,0.45)"
-                                strokeWidth="1"
+                                strokeWidth="1.5"
                                 fill="none"
                             />
                         ))}
@@ -120,7 +122,7 @@ export default function TechEcosystem() {
                             <circle
                                 key={`dot-${i}`}
                                 ref={(el) => (dotRefs.current[i] = el)}
-                                r="3"
+                                                                r="4"
                                 fill="#fff"
                                 style={{ opacity: 0 }}
                             >
@@ -147,27 +149,27 @@ export default function TechEcosystem() {
 
                         {/* Center node */}
                         <g>
-                            <circle cx={cx} cy={cy} r="60" fill="none" stroke="#fff" strokeWidth="1" className="pulse-ring" style={{ transformOrigin: `${cx}px ${cy}px` }} />
-                            <circle cx={cx} cy={cy} r="38" fill="#fff" />
+                            <circle cx={cx} cy={cy} r="70" fill="none" stroke="#fff" strokeWidth="1.5" className="pulse-ring" style={{ transformOrigin: `${cx}px ${cy}px` }} />
+                            <circle cx={cx} cy={cy} r="45" fill="#fff" />
                             <text
                                 x={cx}
-                                y={cy - 3}
+                                y={cy - 4}
                                 textAnchor="middle"
                                 fill="#000"
                                 fontFamily="var(--font-display)"
                                 fontWeight="900"
-                                fontSize="11"
+                                fontSize="13"
                                 letterSpacing="0.05em"
                             >
                                 ANMALIX
                             </text>
                             <text
                                 x={cx}
-                                y={cy + 10}
+                                y={cy + 13}
                                 textAnchor="middle"
                                 fill="#000"
                                 fontFamily="var(--font-mono)"
-                                fontSize="7"
+                                fontSize="8"
                                 letterSpacing="0.3em"
                             >
                                 AI CORE
@@ -177,28 +179,28 @@ export default function TechEcosystem() {
                         {/* Satellite nodes */}
                         {nodes.map((n, i) => (
                             <g key={`n-${i}`} data-testid={`tech-node-${i}`}>
-                                <circle cx={n.x} cy={n.y} r="6" fill="#fff" />
+                                <circle cx={n.x} cy={n.y} r="7" fill="#fff" />
                                 <circle
                                     cx={n.x}
                                     cy={n.y}
-                                    r="14"
+                                    r="17"
                                     fill="none"
                                     stroke="rgba(255,255,255,0.3)"
-                                    strokeWidth="1"
+                                    strokeWidth="1.5"
                                 />
                                 <text
                                     x={n.x}
                                     y={
                                         n.y < cy
-                                            ? n.y - 24
+                                            ? n.y - 26
                                             : n.y > cy + 30
-                                            ? n.y + 32
+                                            ? n.y + 34
                                             : n.y + 4
                                     }
                                     textAnchor="middle"
                                     fill="#fff"
                                     fontFamily="var(--font-mono)"
-                                    fontSize="9"
+                                    fontSize="10"
                                     letterSpacing="0.2em"
                                     style={{ textTransform: "uppercase" }}
                                 >

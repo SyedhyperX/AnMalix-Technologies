@@ -65,11 +65,12 @@ export default function FounderVision() {
                     style={{
                         fontFamily: "var(--font-display)",
                         fontWeight: 900,
-                        fontSize: "clamp(2rem, 5vw, 4.25rem)",
+                        fontSize: "clamp(1.25rem, 5vw, 4.25rem)",
                         letterSpacing: "-0.03em",
                         lineHeight: 1.1,
                         margin: "0 0 3rem",
                         textTransform: "uppercase",
+                        overflowWrap: "break-word",
                     }}
                 >
                     {QUOTE_WORDS.map((w, i) => {
