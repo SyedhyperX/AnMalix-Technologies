@@ -139,7 +139,7 @@ export default function FounderVision() {
                             color: "rgba(255,255,255,0.5)",
                         }}
                     >
-                        Founder & Chief Architect — AnMalix Technologies
+                        Founder & Chief Executive Officer — AnMalix Technologies
                     </span>
                 </div>
             </div>
